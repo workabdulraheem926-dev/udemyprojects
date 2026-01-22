@@ -14,7 +14,6 @@ final categoryIcons = {
   Category.travel: Icons.flight_takeoff,
   Category.work: Icons.work,
 };
-
 class Expense {
   Expense({
     required this.amount,
