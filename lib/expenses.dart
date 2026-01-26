@@ -30,6 +30,7 @@ class _ExpensesState extends State<Expenses> {
 
   void _openAddExpenseOverlay() {
     showModalBottomSheet(
+      isScrollControlled: true,
       context: context,
       builder: (context) => NewExpense(onAddExpense: _addExpense),
     );
@@ -41,8 +42,41 @@ class _ExpensesState extends State<Expenses> {
     });
   }
 
+  void _removeExpense(Expense expense) {
+    final expenseIndex = _registeredList.indexOf(expense);
+    setState(() {
+      _registeredList.remove(expense);
+    });
+
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: Duration(seconds: 1),
+        content: Text('Expense deleted'),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () {
+            setState(() {
+              _registeredList.insert(expenseIndex, expense);
+            });
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    Widget mainContent = Center(
+      child: Text('No expense found. Start adding some!'),
+    );
+    if (_registeredList.isNotEmpty) {
+      mainContent = ExpensesList(
+        expenses: _registeredList,
+        onRemovedExpense: _removeExpense,
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 198, 198, 198),
       appBar: AppBar(
@@ -57,7 +91,7 @@ class _ExpensesState extends State<Expenses> {
       body: Column(
         children: [
           Text("data"),
-          Expanded(child: ExpensesList(expenses: _registeredList)),
+          Expanded(child: mainContent),
         ],
       ),
     );

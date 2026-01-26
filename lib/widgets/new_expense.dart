@@ -58,6 +58,7 @@ class _NewExpenseState extends State<NewExpense> {
         category: _selectedCategory,
       ),
     );
+    Navigator.pop(context);
   }
 
   void _presentDatePicker() async {
@@ -84,7 +85,7 @@ class _NewExpenseState extends State<NewExpense> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsGeometry.all(20),
+      padding: const EdgeInsetsGeometry.fromLTRB(20, 50, 20, 20),
       child: Column(
         children: [
           TextField(
