@@ -78,7 +78,6 @@ class _ExpensesState extends State<Expenses> {
     }
 
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 198, 198, 198),
       appBar: AppBar(
         title: Text('Flutter Expense Tracker'),
         actions: [
