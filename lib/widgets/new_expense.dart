@@ -147,6 +147,7 @@ class _NewExpenseState extends State<NewExpense> {
                 },
                 child: Text('Cancel'),
               ),
+              SizedBox(width: 8),
               ElevatedButton(
                 onPressed: _submitExpenseData,
                 child: Text('Submit'),
