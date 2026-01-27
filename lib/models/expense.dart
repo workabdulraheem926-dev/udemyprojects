@@ -14,6 +14,7 @@ final categoryIcons = {
   Category.travel: Icons.flight_takeoff,
   Category.work: Icons.work,
 };
+
 class Expense {
   Expense({
     required this.amount,
@@ -27,7 +28,27 @@ class Expense {
   final String title;
   final DateTime date;
   final Category category;
-  String get formattedDate{
+  String get formattedDate {
     return formatter.format(date);
+  }
+}
+
+class ExpenseBucket {
+  ExpenseBucket({required this.expenses, required this.category});
+
+  ExpenseBucket.forCategory(List<Expense> allExpense, this.category)
+    : expenses = allExpense
+          .where((expense) => expense.category == category)
+          .toList();
+
+  final Category category;
+  final List<Expense> expenses;
+
+  double get totalExpenses {
+    double sum = 0;
+    for (final expense in expenses) {
+      sum += expense.amount;
+    }
+    return sum;
   }
 }
